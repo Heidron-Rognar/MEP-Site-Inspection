@@ -1,0 +1,1 @@
+{"name":"Snapsite — Site companion","short_name":"Snapsite","description":"A lightweight offline companion for MEP site visits.","start_url":"./","scope":"./","display":"standalone","background_color":"#f6f7f2","theme_color":"#132d27","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}

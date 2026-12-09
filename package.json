@@ -1,0 +1,28 @@
+{
+  "name": "mep-site-inspection",
+  "version": "1.0.0",
+  "description": "Offline-first site inspection companion",
+  "scripts": {
+    "android:sync": "node scripts/android.mjs sync",
+    "android:apk": "node scripts/android.mjs build",
+    "android:update": "node scripts/android.mjs install",
+    "android:release": "node scripts/android.mjs release",
+    "android:update:release": "node scripts/android.mjs install-release"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Heidron-Rognar/MEP-Site-Inspection.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11"
+  },
+  "overrides": {
+    "tar": "^8.1.6"
+  },
+  "private": true
+}
