@@ -20,8 +20,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Verify Android SDK
+        run: |
+          test -d "$ANDROID_HOME/platforms/android-35"
+          echo "Android API 35 is available on the runner."
       - run: npm ci
       - run: npm run android:apk
       - uses: actions/upload-artifact@v4
