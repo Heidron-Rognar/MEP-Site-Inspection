@@ -25,7 +25,13 @@ jobs:
           test -d "$ANDROID_HOME/platforms/android-35"
           echo "Android API 35 is available on the runner."
       - run: npm ci
-      - run: npm run android:apk
+      - name: Build test APK
+        shell: bash
+        run: |
+          if ! npm run android:apk > build-output.log 2>&1; then
+            echo "::error::$(tail -n 60 build-output.log | tr '\n' ' ' | cut -c1-6000)"
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: Snapsite-TEST-debug-apk-not-for-important-data
